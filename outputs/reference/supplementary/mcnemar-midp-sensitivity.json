@@ -1,0 +1,229 @@
+{
+  "metric": "semantic_complete_match",
+  "note": "Secondary robustness check; primary tables use the exact conditional McNemar test and are unchanged. Family = 6 pairwise C1-C4 comparisons per model arm; Holm across the six.",
+  "models": {
+    "1.7B": [
+      {
+        "pair": "C1_vs_C2",
+        "b": 9,
+        "c": 9,
+        "exact_p": 1.0,
+        "exact_holm": 1.0,
+        "midp_p": 1.0,
+        "midp_holm": 1.0,
+        "exact_sig": false,
+        "midp_sig": false,
+        "reported_in_TableVI": false
+      },
+      {
+        "pair": "C1_vs_C3",
+        "b": 3,
+        "c": 402,
+        "exact_p": 2.67983989803759e-115,
+        "exact_holm": 0.0,
+        "midp_p": 1.3498696057960215e-115,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": true
+      },
+      {
+        "pair": "C1_vs_C4",
+        "b": 9,
+        "c": 35,
+        "exact_p": 0.00010604466626773501,
+        "exact_holm": 0.000318,
+        "midp_p": 6.57466324582856e-05,
+        "midp_holm": 0.000197,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": false
+      },
+      {
+        "pair": "C2_vs_C3",
+        "b": 6,
+        "c": 405,
+        "exact_p": 2.4771283818573025e-111,
+        "exact_holm": 0.0,
+        "midp_p": 1.2568220122143246e-111,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": false
+      },
+      {
+        "pair": "C2_vs_C4",
+        "b": 9,
+        "c": 35,
+        "exact_p": 0.00010604466626773501,
+        "exact_holm": 0.000318,
+        "midp_p": 6.57466324582856e-05,
+        "midp_holm": 0.000197,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": false
+      },
+      {
+        "pair": "C3_vs_C4",
+        "b": 391,
+        "c": 18,
+        "exact_p": 1.7376672831926612e-92,
+        "exact_holm": 0.0,
+        "midp_p": 9.086184472192815e-93,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": true
+      }
+    ],
+    "4B": [
+      {
+        "pair": "C1_vs_C2",
+        "b": 6,
+        "c": 301,
+        "exact_p": 8.662771140370828e-81,
+        "exact_holm": 0.0,
+        "midp_p": 4.4171461485291785e-81,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": false
+      },
+      {
+        "pair": "C1_vs_C3",
+        "b": 6,
+        "c": 306,
+        "exact_p": 2.984049037103242e-82,
+        "exact_holm": 0.0,
+        "midp_p": 1.5210868380665877e-82,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": true
+      },
+      {
+        "pair": "C1_vs_C4",
+        "b": 77,
+        "c": 186,
+        "exact_p": 1.4074464383976227e-11,
+        "exact_holm": 0.0,
+        "midp_p": 9.899635729926142e-12,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": false
+      },
+      {
+        "pair": "C2_vs_C3",
+        "b": 0,
+        "c": 5,
+        "exact_p": 0.0625,
+        "exact_holm": 0.0625,
+        "midp_p": 0.03125,
+        "midp_holm": 0.03125,
+        "exact_sig": false,
+        "midp_sig": true,
+        "reported_in_TableVI": false
+      },
+      {
+        "pair": "C2_vs_C4",
+        "b": 191,
+        "c": 5,
+        "exact_p": 4.680772184137627e-50,
+        "exact_holm": 0.0,
+        "midp_p": 2.4010047049319614e-50,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": false
+      },
+      {
+        "pair": "C3_vs_C4",
+        "b": 191,
+        "c": 0,
+        "exact_p": 6.372367644529809e-58,
+        "exact_holm": 0.0,
+        "midp_p": 3.1861838222649046e-58,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": true
+      }
+    ],
+    "8B": [
+      {
+        "pair": "C1_vs_C2",
+        "b": 0,
+        "c": 316,
+        "exact_p": 1.4981364335015035e-95,
+        "exact_holm": 0.0,
+        "midp_p": 7.490682167507517e-96,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": false
+      },
+      {
+        "pair": "C1_vs_C3",
+        "b": 0,
+        "c": 317,
+        "exact_p": 7.490682167507517e-96,
+        "exact_holm": 0.0,
+        "midp_p": 3.745341083753759e-96,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": true
+      },
+      {
+        "pair": "C1_vs_C4",
+        "b": 44,
+        "c": 249,
+        "exact_p": 6.654661227851688e-36,
+        "exact_holm": 0.0,
+        "midp_p": 3.9096611177140565e-36,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": false
+      },
+      {
+        "pair": "C2_vs_C3",
+        "b": 4,
+        "c": 5,
+        "exact_p": 1.0,
+        "exact_holm": 1.0,
+        "midp_p": 0.75390625,
+        "midp_holm": 0.753906,
+        "exact_sig": false,
+        "midp_sig": false,
+        "reported_in_TableVI": false
+      },
+      {
+        "pair": "C2_vs_C4",
+        "b": 112,
+        "c": 1,
+        "exact_p": 2.195560136601449e-32,
+        "exact_holm": 0.0,
+        "midp_p": 1.1074097180226606e-32,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": false
+      },
+      {
+        "pair": "C3_vs_C4",
+        "b": 112,
+        "c": 0,
+        "exact_p": 3.851859888774472e-34,
+        "exact_holm": 0.0,
+        "midp_p": 1.925929944387236e-34,
+        "midp_holm": 0.0,
+        "exact_sig": true,
+        "midp_sig": true,
+        "reported_in_TableVI": true
+      }
+    ]
+  },
+  "decision_changes": []
+}

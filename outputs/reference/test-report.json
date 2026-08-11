@@ -1,0 +1,314 @@
+{
+  "summary": {
+    "command": "python.exe -m pytest tests -q -p no:cacheprovider --junit-xml=outputs/reference/test-results.xml",
+    "returncode": 0,
+    "total": 49,
+    "passed": 49,
+    "skipped": 0,
+    "failed": 0,
+    "expected_failures": [],
+    "unexpected_failures": [],
+    "known_not_observed": [],
+    "ok": true,
+    "tail": [
+      "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                        [100%]\u001b[0m",
+      "\u001b[32m\u001b[32m\u001b[1m49 passed\u001b[0m\u001b[32m in 0.23s\u001b[0m\u001b[0m"
+    ]
+  },
+  "cases": [
+    {
+      "nodeid": "reproduction.py::test_all_conditions_encode_identical_facts[overtake]",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_all_conditions_encode_identical_facts[pit]",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_all_conditions_encode_identical_facts[fastest_lap]",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_all_conditions_encode_identical_facts[retirement]",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_all_conditions_encode_identical_facts[safety_car]",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_equivalence_passes[overtake]",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_equivalence_passes[pit]",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_equivalence_passes[fastest_lap]",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_equivalence_passes[retirement]",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_equivalence_passes[safety_car]",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_dsl_roundtrip[overtake]",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_dsl_roundtrip[pit]",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_dsl_roundtrip[fastest_lap]",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_dsl_roundtrip[retirement]",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_dsl_roundtrip[safety_car]",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_views_deterministic[overtake]",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_views_deterministic[pit]",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_views_deterministic[fastest_lap]",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_views_deterministic[retirement]",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_views_deterministic[safety_car]",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_no_event_label_in_any_condition",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_equivalence_detects_missing_and_extra_facts",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_relational_flag_and_roles",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_1_entailed_redundancy_not_hallucination",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_2_schema_invalid_can_be_semantically_complete",
+      "time": 0.002,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_3_l4a_distinct_from_l4b",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_4_semantic_reeval_labelled_posthoc",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_5_runtime_asymmetry_recorded",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_6_partial_snapshot_provisional",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_7_sparse_category_warning",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_8_non_significance_not_equivalence",
+      "time": 0.0,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_9_raw_historical_fields_preserved",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_10_uniform_rules_across_models",
+      "time": 0.002,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_glossary_defines_all_required_metrics",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_1_matching_after_observation_is_entailed_redundant",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_2_conflicting_observation_is_contradictory",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_3_unsupported_observation_stays_unsupported",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_4_entailed_redundancy_does_not_reduce_semantic_precision",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_5_entailed_redundancy_may_still_fail_canonical_exact",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_6_missing_required_transition_fails_semantic_complete",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_7_raw_schema_validity_result_unchanged",
+      "time": 0.002,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_8_no_frozen_artifacts_modified",
+      "time": 0.002,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_9_entailed_redundant_obs_passes_policy_consistent_typed_valid",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_10_contradictory_obs_stays_invalid",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_11_strict_valid_implies_policy_consistent",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_12_unsupported_and_missing_stay_invalid",
+      "time": 0.002,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_13_string_null_stays_invalid",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_14_type_mismatch_observation_not_removed",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    },
+    {
+      "nodeid": "reproduction.py::test_15_policy_consistent_never_mutates_frozen_schema_valid",
+      "time": 0.001,
+      "status": "passed",
+      "message": null
+    }
+  ]
+}

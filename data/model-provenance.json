@@ -1,0 +1,47 @@
+{
+  "note": "the model, weights and decoding settings behind data/model-outputs/",
+  "arms": {
+    "1.7B": {
+      "model": "qwen3:1.7b-q4_K_M",
+      "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "prompt_sha256": "f233cb0ddb8cd63bd9aa262e9aa90f610ca431e1b05c8bce78eb6f154c13e622",
+      "schema_sha256": "d90c4765f8426cd495ad003877a3384be5fe9d21e908ee058979e0fe2d21fccd",
+      "output_mode": "json_schema",
+      "options": {
+        "temperature": 0.0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 512,
+        "num_thread": 2
+      }
+    },
+    "4B": {
+      "model": "qwen3:4b-q4_K_M",
+      "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+      "prompt_sha256": "f233cb0ddb8cd63bd9aa262e9aa90f610ca431e1b05c8bce78eb6f154c13e622",
+      "schema_sha256": "d90c4765f8426cd495ad003877a3384be5fe9d21e908ee058979e0fe2d21fccd",
+      "output_mode": "json_schema",
+      "options": {
+        "temperature": 0.0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 512,
+        "num_thread": 2
+      }
+    },
+    "8B": {
+      "model": "qwen3:8b-q4_K_M",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "prompt_sha256": "f233cb0ddb8cd63bd9aa262e9aa90f610ca431e1b05c8bce78eb6f154c13e622",
+      "schema_sha256": "d90c4765f8426cd495ad003877a3384be5fe9d21e908ee058979e0fe2d21fccd",
+      "output_mode": "json_schema",
+      "options": {
+        "temperature": 0.0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 512,
+        "num_thread": 2
+      }
+    }
+  }
+}

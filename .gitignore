@@ -1,0 +1,21 @@
+# a run of your own; the committed reference run under outputs/reference/ stays
+outputs/*
+!outputs/reference/
+
+# raw OpenF1 payloads: ~190 MB, fetched on demand from data/openf1-requests.json
+data/sessions/
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# local scratch
+_*.log
+_*.yaml
+*.tmp
+*.lock

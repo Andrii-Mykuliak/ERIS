@@ -1,0 +1,465 @@
+{
+  "created_utc": "2026-08-11T18:10:32+00:00",
+  "file_count": 65,
+  "total_bytes": 11751177,
+  "modified_count": 13,
+  "note": "sha256 of every file in engine/ and data/ as packaged, plus the four documentation sections folded into README.md. Files marked modified had a path constant lifted so this layout can set it; the hash before the edit and the exact diff are recorded with each. `--verify` re-checks this repository against these hashes.",
+  "assets": [
+    {
+      "path": "data/corpus-index.jsonl",
+      "sha256": "74442dc1a8b7951961cf1027b33400a517ee3524afc06be9a317efdc8bfca325",
+      "bytes": 151136,
+      "modified": false
+    },
+    {
+      "path": "data/prompt.txt",
+      "sha256": "abc535f72decea8c457058a8da58639bc68f8e185ea5b867602171e39c7926f1",
+      "bytes": 1838,
+      "modified": false
+    },
+    {
+      "path": "data/schema.json",
+      "sha256": "bb9982478c9f6dbacc0820b8bb7ba4c56563626e511cbd1d54f14f227e7f7069",
+      "bytes": 13517,
+      "modified": false
+    },
+    {
+      "path": "data/typed-gold.jsonl",
+      "sha256": "6d622d3cf8e4b2b466fae96fff52f8a2a353a7237a59a011f9dfd47bbbacde6a",
+      "bytes": 455361,
+      "modified": false
+    },
+    {
+      "path": "engine/assess_findings.py",
+      "sha256": "76ba797f6af3bd7fff96dc74ddf84dfc5e11ca4d75e23dd371e74f32ddb92d2e",
+      "bytes": 5465,
+      "modified": true,
+      "sha256_before_edit": "5634e872660efc4df90c75184103579e9cbf28931a4bdb2ffc9aefa3d0fe18c3",
+      "diff": "--- engine/assess_findings.py (before)\n+++ engine/assess_findings.py\n@@ -4,7 +4,7 @@\n import json\n from pathlib import Path\n \n-WS = Path(__file__).resolve().parents[1]\n+WS = None                     # set by the orchestration\n MODELS = [\"1.7B\", \"4B\", \"8B\"]\n CONDS = [\"C1\", \"C2\", \"C3\", \"C4\"]\n \n"
+    },
+    {
+      "path": "engine/build_event_types.py",
+      "sha256": "e4542e6dffaf632efed16ed72283caa17efd2ed40b7898c3a4c841db8803e94f",
+      "bytes": 3382,
+      "modified": true,
+      "sha256_before_edit": "f1175ad4f8b9dd527d5d85bc6c0c99eaccf9a2acff5b9faf58397b9f1f3a96da",
+      "diff": "--- engine/build_event_types.py (before)\n+++ engine/build_event_types.py\n@@ -9,7 +9,7 @@\n import json\n from pathlib import Path\n \n-WS = Path(__file__).resolve().parents[1]\n+WS = SCORES = None            # set by the orchestration\n MODELS = [\"1.7B\", \"4B\", \"8B\"]\n CONDS = [\"C1\", \"C2\", \"C3\", \"C4\"]\n SPARSE_MAX = 8\n@@ -21,7 +21,7 @@\n \n \n def main():\n-    per = _jl(WS / \"c1-c4-per-output-v2.2.jsonl\")\n+    per = _jl(SCORES)\n     etypes = sorted({r[\"event_type\"] for r in per})\n     counts = {et: len({r[\"event_id\"] for r in per if r[\"event_type\"] == et}) for et in etypes}\n \n"
+    },
+    {
+      "path": "engine/build_figures.py",
+      "sha256": "c0550256f834f6b6a83023b3601454abde0f256d24695d557d9c13b7700e6ba4",
+      "bytes": 3718,
+      "modified": true,
+      "sha256_before_edit": "b487cb4a42f38cea2e1b1597419f5216e81fe7e192d135445e2cc7c530ff78a8",
+      "diff": "--- engine/build_figures.py (before)\n+++ engine/build_figures.py\n@@ -13,8 +13,7 @@\n import matplotlib.pyplot as plt  # noqa: E402\n import numpy as np  # noqa: E402\n \n-WS = Path(__file__).resolve().parents[1]\n-FIG = WS / \"figures\"\n+WS = FIG = None               # set by the orchestration\n MODELS = [\"1.7B\", \"4B\", \"8B\"]\n CONDS = [\"C1\", \"C2\", \"C3\", \"C4\"]\n N = 106\n"
+    },
+    {
+      "path": "engine/build_matrix.py",
+      "sha256": "b31ca4bad9fa651293902b391376a4d3cfbe8654c105c113f20ba6b50383e051",
+      "bytes": 3518,
+      "modified": true,
+      "sha256_before_edit": "109f215cd10acc896e394214d20144efb61870bf99615ad586e190e90e1e1065",
+      "diff": "--- engine/build_matrix.py (before)\n+++ engine/build_matrix.py\n@@ -5,7 +5,7 @@\n import json\n from pathlib import Path\n \n-WS = Path(__file__).resolve().parents[1]\n+WS = SCORES = None            # set by the orchestration\n CONDS = [\"C1\", \"C2\", \"C3\", \"C4\"]\n MODELS = [\"1.7B\", \"4B\", \"8B\"]\n N = 106\n@@ -25,7 +25,7 @@\n \n \n def main():\n-    per = _jl(WS / \"c1-c4-per-output-v2.2.jsonl\")\n+    per = _jl(SCORES)\n     grid = {}\n     for m in MODELS:\n         for c in CONDS:\n"
+    },
+    {
+      "path": "engine/build_statistics.py",
+      "sha256": "c583f5c0a7bc22a8ae2600bc37586ad66279d6661f1761d8b15ffba12b6cbdde",
+      "bytes": 7480,
+      "modified": true,
+      "sha256_before_edit": "7293e628e89371879c779189a68274c20ae1bbcdf5be1488308fcb5e2ca4f133",
+      "diff": "--- engine/build_statistics.py (before)\n+++ engine/build_statistics.py\n@@ -12,7 +12,7 @@\n import numpy as np\n from scipy.stats import binomtest, chi2\n \n-WS = Path(__file__).resolve().parents[1]\n+WS = SCORES = None            # set by the orchestration\n MODELS = [\"1.7B\", \"4B\", \"8B\"]\n CONDS = [\"C1\", \"C2\", \"C3\", \"C4\"]\n SEED, BOOT = 42, 10000\n@@ -73,7 +73,7 @@\n \n \n def main():\n-    per = _jl(WS / \"c1-c4-per-output-v2.2.jsonl\")\n+    per = _jl(SCORES)\n     events = sorted({r[\"event_id\"] for r in per})\n     idx = {(r[\"model\"], r[\"condition\"], r[\"event_id\"]): r for r in per}\n \n"
+    },
+    {
+      "path": "engine/eventtext/__init__.py",
+      "sha256": "ebf1fc8e40972548f3610ad118c34fa491108c6814e918881b10f1ddc6bd69f2",
+      "bytes": 778,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/benchmark/__init__.py",
+      "sha256": "ddb3787468d6391fb0e803d267bf13017cd1bb1174929d601ce93b7e64901fba",
+      "bytes": 818,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/benchmark/benchmark_dsl.py",
+      "sha256": "7fd2395f8c5521117c48ab3dd9d631f332a3e2dccf17248d251420294e1714d3",
+      "bytes": 4109,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/benchmark/equivalence.py",
+      "sha256": "7268bf19d15c8a0d7ee683e053197bb1039f6141aa88f594534c66571337d4c6",
+      "bytes": 2128,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/benchmark/evidence.py",
+      "sha256": "08664623b468f328acbebfee1f1863e63e0778eb021fc14f71424854397fea71",
+      "bytes": 3730,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/benchmark/evidence_builder.py",
+      "sha256": "a6a31122d73a9d83d8bb99c57847f437cb1b7865bbad21cd36037045fe93b192",
+      "bytes": 9704,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/benchmark/views.py",
+      "sha256": "ec7cd37ed04f8e147cdf8d72cc19134d306050e0139d57634f1a41cb0fb12c66",
+      "bytes": 9120,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/domain/__init__.py",
+      "sha256": "3c00e9380f5cc8486191559e2ac92115ad50af409e5ecf1adfd5a72150f63f72",
+      "bytes": 378,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/domain/models.py",
+      "sha256": "c950a244381fbf8f97981f496a3872733fd987b2f01004869e56bcd081e6fd25",
+      "bytes": 8748,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/events/__init__.py",
+      "sha256": "bb22a41b0ff2f16f799013ca7917c20b22ab34563641dcd4759b7dbfa1eda33e",
+      "bytes": 175,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/events/detector.py",
+      "sha256": "74727e3783ad86fcf867073e595a9833d501874e2bb69bbce3a03aa87304dc58",
+      "bytes": 12266,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/events/prioritizer.py",
+      "sha256": "2acc1bbd1f71ab294e2d7dc74b74be7c20dc27f3096e63a7971e6315c5554b86",
+      "bytes": 3967,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/events/validator.py",
+      "sha256": "b438f54576134555575bae22ab6b7a45dc54401619dfb4dd95144c57e1bf91fb",
+      "bytes": 2021,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/llm/__init__.py",
+      "sha256": "242ff076ef58a53c40ea21e2d3d93b35e92a9f08f7cc425a17d943f70cbeb64a",
+      "bytes": 140,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/llm/ollama_client.py",
+      "sha256": "5d49427b2b666555379b43d5e5177eb10039abc65a7b7973212da7ea02797572",
+      "bytes": 4750,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/llm/prompt_builder.py",
+      "sha256": "acc5f0543f4e7b23d1073f94091f3cb71933cd97de9d88600a13cc5bc64036af",
+      "bytes": 1851,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/opendata/__init__.py",
+      "sha256": "fd09717524e7d321b0b4df3732999c9068ccd0feaacc567b13f8bfd9d10d4521",
+      "bytes": 70,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/opendata/openf1_adapter.py",
+      "sha256": "f68a5c3f5db1bf987cadb0e8f8a432e91e9ddeebd0042b0473eff7c9dc67266e",
+      "bytes": 5467,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/replay/__init__.py",
+      "sha256": "87baa34c950a00d0d1264acbef46b860e1f480042ccf6a6e7ed294995885e5e5",
+      "bytes": 137,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/replay/replay_source.py",
+      "sha256": "3a0d3b51ae401895c36f8f61d018d043cb15c9836623bcaa0c74099c534bdcb5",
+      "bytes": 1716,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/replay/state_reducer.py",
+      "sha256": "15dc962c462a1205668ce4e5c6937552dae7b4d800881bcdd8a1285d76e70d7c",
+      "bytes": 4587,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/serialization/__init__.py",
+      "sha256": "ba9ec3a0b21ce1508c5720b5bb2ebdfe151446975f491486079a306898c7bc3a",
+      "bytes": 436,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/serialization/base.py",
+      "sha256": "d73a1cfa46a39f80a00ac3500a5b08a914e6fcead6e587b3bcfa9fb00133dbdc",
+      "bytes": 4506,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/serialization/dsl_v1.py",
+      "sha256": "f5a3813fc15417f1f91aaac178b42f013e583ba6f30312e28180789f05cf4c91",
+      "bytes": 2897,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/serialization/dsl_v3.py",
+      "sha256": "a84c2c1557034bf44ba6f93db10d5090c34f730abea8648b86db50f1df3161d5",
+      "bytes": 3834,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/serialization/dsl_v3_parser.py",
+      "sha256": "8458bb28beb6ac2c8947d6a0a6a8c390f819d8dc78e1d885ffc200b7d4b6aacc",
+      "bytes": 3742,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/serialization/json_serializer.py",
+      "sha256": "45558fea2d56a24d01fc09a0d191800552ec8db3d95963e50f228b948f28c257",
+      "bytes": 1250,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/serialization/token_compact.py",
+      "sha256": "91112f392df49260c6bff8ca439f098d2b1c8c7874551cfe3e01771220c2f8f3",
+      "bytes": 1496,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/serialization/token_counter.py",
+      "sha256": "a0ee4323d778849532acee12ea8ea1e063e84c82f1d459c9501f7d1eb7871dcd",
+      "bytes": 1723,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/structured_v2/__init__.py",
+      "sha256": "38cc766d5fcde2042a8604e956997e830a8c69728a8b894547ae09ae2eb9669c",
+      "bytes": 650,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/structured_v2/converter.py",
+      "sha256": "45f4728e554e3c89d801a9973f0d5686a63fbac1ec9ecaad6e8d21432cc4129f",
+      "bytes": 2567,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/structured_v2/evaluator.py",
+      "sha256": "f0891ea4393d2493255b5fe92a27629d2934803dc758e97e895cb73a83585180",
+      "bytes": 7374,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/structured_v2/gold_builder.py",
+      "sha256": "4aa91b9848fe4f82ba94bfa643ddd760f816aed4fbe1c16578e6a7fc9bbe5383",
+      "bytes": 3121,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/structured_v2/oracle.py",
+      "sha256": "43d5c12d487167c30878011890961f0b576f35776547201e472cdcd795324c6f",
+      "bytes": 2580,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/structured_v2/parser.py",
+      "sha256": "1a3c2ba431fed7b52e26e771578814f2ea9ea93ac8ae22ecf61f3aec724996ef",
+      "bytes": 2577,
+      "modified": false
+    },
+    {
+      "path": "engine/eventtext/structured_v2/prompt.py",
+      "sha256": "f658eebf114835a4a3dcb201938a9a80a8351433d956aa9219215a3afe4e8771",
+      "bytes": 1375,
+      "modified": true,
+      "sha256_before_edit": "209dd446f505ed87f50d4e6ee87377b1421ac33827696ac34290be32353b54be",
+      "diff": "--- engine/eventtext/structured_v2/prompt.py (before)\n+++ engine/eventtext/structured_v2/prompt.py\n@@ -14,7 +14,7 @@\n from . import schema as S\n \n PROMPT_VERSION = \"event-interpretation-v2\"\n-PROMPT_PATH = Path(__file__).resolve().parents[3] / \"prompts\" / \"event-interpretation-v2.txt\"\n+PROMPT_PATH = Path(__file__).resolve().parents[3] / \"data/prompt.txt\"\n \n \n class InterpretationPromptV2:\n"
+    },
+    {
+      "path": "engine/eventtext/structured_v2/report_labels.py",
+      "sha256": "28364679e6653b378019a2af149afb63cb89f5932b3bda2125c9c05de9d543ee",
+      "bytes": 8985,
+      "modified": true,
+      "sha256_before_edit": "fc26eee8ba14f6fe5eec1c12579450288a459316be458959b4dbdbeff410043f",
+      "diff": "--- engine/eventtext/structured_v2/report_labels.py (before)\n+++ engine/eventtext/structured_v2/report_labels.py\n@@ -135,7 +135,7 @@\n                        \"encoding with genuine structural and participant-binding defects.\")\n \n STATS_CAVEATS = [\n-    \"Paired inferential unit = 106 held-out events (not 424 independent outputs), except where the \"\n+    \"Paired inferential unit = the canonical event (not the individual renderings), except where the \"\n     \"analysis explicitly concerns event-condition pairs; representation comparisons stay paired by event.\",\n     \"A non-significant test is not evidence of equivalence; report effect size, CI, paired \"\n     \"denominator, and discordant counts.\",\n"
+    },
+    {
+      "path": "engine/eventtext/structured_v2/schema.py",
+      "sha256": "0b51e48e7f6bd72aa21826fad1c9d2b8b79bff89933289f56aa44d53e757e3ad",
+      "bytes": 9324,
+      "modified": true,
+      "sha256_before_edit": "08c1d42e43aa01cef791105e846d184c0fd0c300bd1bfce44681705d5a2d3915",
+      "diff": "--- engine/eventtext/structured_v2/schema.py (before)\n+++ engine/eventtext/structured_v2/schema.py\n@@ -19,7 +19,7 @@\n import jsonschema\n \n SCHEMA_VERSION = \"event-interpretation-v2\"\n-SCHEMA_PATH = Path(__file__).resolve().parents[3] / \"schemas\" / \"event-interpretation-v2.schema.json\"\n+SCHEMA_PATH = Path(__file__).resolve().parents[3] / \"data/schema.json\"\n EVENT_TYPES = [\"position_change\", \"pit_service\", \"incident\", \"performance\", \"race_control\"]\n \n \n"
+    },
+    {
+      "path": "engine/eventtext/structured_v2/semantic_evaluator.py",
+      "sha256": "c6efcc34143fdbf6858aee1f80784ce32a791129ff0c170385ee0650f466b698",
+      "bytes": 13956,
+      "modified": false
+    },
+    {
+      "path": "engine/load_events.py",
+      "sha256": "10df44f8703e03e48c476875685ca2a9f7d0b17aa91db97a0b2706ef095577ca",
+      "bytes": 2576,
+      "modified": true,
+      "sha256_before_edit": "cfbcbb753a51c6d28f06436bbe158ab5b753253c54929fc564438e4a75d622e0",
+      "diff": "--- engine/load_events.py (before)\n+++ engine/load_events.py\n@@ -19,6 +19,8 @@\n ROOT = Path(__file__).resolve().parents[3]\n CONDS = (\"C1\", \"C2\", \"C3\", \"C4\")\n DEV_SESSION = \"data/2024_Monza_Race_9590\"\n+# set by the orchestration (pipeline/paths.py)\n+EVENTS = DEVELOPMENT_EVENTS = None\n \n \n def _jl(p):\n@@ -31,16 +33,12 @@\n             \"gold_claims\": rec.get(\"gold_claims\", []), **conditions}\n \n \n-def load_conditions(split: str) -> list:\n-    if split == \"heldout\":\n-        recs = _jl(ROOT / \"data/benchmark/structure-v1.2/heldout.jsonl\")\n-        return [_record(r, {c: r[c] for c in CONDS}) for r in recs]\n-    if split == \"extension\":\n-        # 894 confirmation-extension events; C1-C4 pre-rendered verbatim, same shape as heldout.\n-        recs = _jl(ROOT / \"data/benchmark/structure-v2.0-1000/extension.jsonl\")\n-        return [_record(r, {c: r[c] for c in CONDS}) for r in recs]\n+def load_conditions(split: str = \"corpus\") -> list:\n+    \"\"\"The corpus: every canonical event with its four renderings, verbatim.\"\"\"\n+    if split == \"corpus\":\n+        return [_record(r, {c: r[c] for c in CONDS}) for r in _jl(EVENTS)]\n     if split == \"development\":\n-        recs = _jl(ROOT / \"data/benchmark/structure-v1.2/development.jsonl\")\n+        recs = _jl(DEVELOPMENT_EVENTS)\n         by_id = {r[\"event_id\"]: r for r in recs}\n         idx = {}\n         for ev in EventDetector(OpenF1Adapter(str(ROOT / DEV_SESSION))).detect_all():\n"
+    },
+    {
+      "path": "engine/locking.py",
+      "sha256": "e7f5d46baafc71c4891aaccad704cd90f16de30516843c09babc39e9be63a1db",
+      "bytes": 3704,
+      "modified": false
+    },
+    {
+      "path": "engine/midp_sensitivity.py",
+      "sha256": "01091810d4684c6848a6ffe7ee19dca8b65d9923a1ace0003753c6f77de46f5d",
+      "bytes": 4237,
+      "modified": false
+    },
+    {
+      "path": "engine/run_arm.py",
+      "sha256": "1309c0c4ac39907f9e49c6aed02c8b7c364fc8b1947373f973672e064cb2eaa4",
+      "bytes": 10594,
+      "modified": true,
+      "sha256_before_edit": "72157de84954b5d5969058d88e376629911b959b24b2cd44054f1a66df229ab6",
+      "diff": "--- engine/run_arm.py (before)\n+++ engine/run_arm.py\n@@ -37,9 +37,9 @@\n CONDS = [\"C1\", \"C2\", \"C3\", \"C4\"]\n \n _lk = importlib.util.spec_from_file_location(\n-    \"locking\", ROOT / \"results/structure-benchmark-primary-v1.3.1/_exec/locking.py\")\n+    \"locking\", Path(__file__).with_name(\"locking.py\"))\n locking = importlib.util.module_from_spec(_lk); _lk.loader.exec_module(locking)\n-_ev = importlib.util.spec_from_file_location(\"v2evidence\", EXEC / \"evidence.py\")\n+_ev = importlib.util.spec_from_file_location(\"v2evidence\", EXEC / \"load_events.py\")\n evidence = importlib.util.module_from_spec(_ev); _ev.loader.exec_module(evidence)\n \n \n"
+    },
+    {
+      "path": "engine/score_output.py",
+      "sha256": "16336774c446aa0cd4806d0ad57aa60f6fa60fda45955f9b666ce753c8e95fd7",
+      "bytes": 2564,
+      "modified": true,
+      "sha256_before_edit": "2761ac0a1e5e0287e6db02466cc90b073c7e1277def853e4f066e0682646181a",
+      "diff": "--- engine/score_output.py (before)\n+++ engine/score_output.py\n@@ -1,13 +1,7 @@\n-\"\"\"Score the full 1000-event corpus (106 original_frozen + 894 confirmation_extension) with the frozen\n-semantic evaluator v2.2 and pool into one per-output file, mirroring _exec/build_peroutput.py exactly.\n+\"\"\"Score one model output against its typed gold with the frozen semantic evaluator v2.2.\n \n-Fidelity gate: before scoring the 894, re-score the 106 held-out outputs the same way and assert the\n-result is byte-identical to the frozen c1-c4-per-output-v2.2.jsonl. If it diverges, STOP (the scorer is\n-not faithful to the frozen pipeline). No inference is run; read-only over frozen generations.\n-\n-Outputs (under results/csit-1000-final-reporting/):\n-  c1-c4-per-output-1000-v2.2.jsonl   (12,000 rows: 1272 for the 106 + 10,728 for the 894)\n-  coverage-1000.json\n+`_score` is the scoring contract: it maps one generation and its gold interpretation to the\n+six metrics and the slot-level counts behind them. The orchestration pools the corpus.\n \"\"\"\n from __future__ import annotations\n import json, sys\n@@ -19,17 +13,7 @@\n from eventtext.structured_v2 import parser as P            # noqa: E402\n from eventtext.structured_v2 import semantic_evaluator as SE  # noqa: E402\n \n-GOLD = ROOT / \"gold/structure-benchmark-v3/combined-1000.jsonl\"\n-HELDOUT_ARMS = {\"1.7B\": \"results/structure-benchmark-v2/1.7b-heldout\",\n-                \"4B\": \"results/structure-benchmark-v2/4b-heldout\",\n-                \"8B\": \"results/structure-benchmark-v2/8b-heldout\"}\n-# 894 confirmation-extension generated by the v2 arm harness (same wiring as the 106 heldout arms).\n-EXT_ARMS = {\"1.7B\": \"results/structure-benchmark-v2/1.7b-extension\",\n-            \"4B\": \"results/structure-benchmark-v2/4b-extension\",\n-            \"8B\": \"results/structure-benchmark-v2/8b-extension\"}\n CONDS = [\"C1\", \"C2\", \"C3\", \"C4\"]\n-FROZEN106 = ROOT / \"results/structure-benchmark-v2/csit-c1-c4-final-reporting/c1-c4-per-output-v2.2.jsonl\"\n-OUT = ROOT / \"results/csit-1000-final-reporting\"\n \n \n def _jl(p):\n@@ -60,75 +44,3 @@\n             \"validation_errors_after\": ev[\"validation_errors_after\"],\n             \"semantic_evaluator_version\": ev[\"semantic_evaluator_version\"]}\n \n-\n-def main():\n-    gold_rows = _jl(GOLD)\n-    gold = {g[\"event_id\"]: g[\"interpretation\"] for g in gold_rows}\n-    etype = {g[\"event_id\"]: g[\"interpretation\"][\"event_type\"] for g in gold_rows}\n-    part = {g[\"event_id\"]: g[\"partition\"] for g in gold_rows}\n-    frozen_ids = {e for e, p in part.items() if p == \"original_frozen\"}\n-    ext_ids = {e for e, p in part.items() if p == \"confirmation_extension\"}\n-    assert len(gold) == 1000 and len(frozen_ids) == 106 and len(ext_ids) == 894\n-\n-    # ---- fidelity gate: re-score the 106 and compare byte-for-byte to the frozen per-output ----\n-    rescored106 = []\n-    for model, d in HELDOUT_ARMS.items():\n-        for r in _jl(ROOT / d / \"generations.jsonl\"):\n-            c = r[\"condition_id\"]\n-            rescored106.append(_score(gold[r[\"event_id\"]], etype[r[\"event_id\"]], model, c,\n-                                      r[\"event_id\"], r[\"run_id\"], r[\"status\"], r.get(\"response\", \"\")))\n-    frozen = _jl(FROZEN106)\n-    key = lambda r: (r[\"model\"], r[\"condition\"], r[\"event_id\"])\n-    fmap = {key(r): r for r in frozen}\n-    diffs = 0\n-    for r in rescored106:\n-        f = fmap.get(key(r))\n-        if f is None or json.dumps(f, sort_keys=True) != json.dumps(r, sort_keys=True):\n-            diffs += 1\n-    print(f\"[fidelity] re-scored 106 outputs={len(rescored106)} vs frozen={len(frozen)}  mismatches={diffs}\")\n-    if diffs or len(rescored106) != len(frozen):\n-        print(\"[STOP] scorer does not reproduce the frozen 106 per-output; aborting.\"); return 2\n-\n-    # ---- score the 894 extension from the chunk generations ----\n-    per894, seen = [], set()\n-    cov = {\"per_config\": {}, \"missing\": 0, \"dup\": 0, \"error_status\": 0, \"empty_response\": 0}\n-    for model, d in EXT_ARMS.items():\n-        f = ROOT / d / \"generations.jsonl\"\n-        if not f.exists():\n-            print(f\"[STOP] missing extension arm {f}\"); return 2\n-        for r in _jl(f):\n-            eid, rep = r[\"event_id\"], r[\"condition_id\"]\n-            if eid not in ext_ids:\n-                print(f\"[STOP] event {eid} not in extension gold\"); return 2\n-            k = (model, rep, eid)\n-            if k in seen:\n-                cov[\"dup\"] += 1; continue\n-            seen.add(k)\n-            if r.get(\"status\") != \"ok\":\n-                cov[\"error_status\"] += 1\n-            if not (r.get(\"response\") or \"\").strip():\n-                cov[\"empty_response\"] += 1\n-            per894.append(_score(gold[eid], etype[eid], model, rep, eid, r[\"run_id\"],\n-                                 r[\"status\"], r.get(\"response\", \"\")))\n-            cov[\"per_config\"][model] = cov[\"per_config\"].get(model, 0) + 1\n-    expected894 = 894 * 4 * 3\n-    print(f\"[894] scored={len(per894)} expected={expected894} error_status={cov['error_status']} \"\n-          f\"empty={cov['empty_response']} dup={cov['dup']}\")\n-    if len(per894) != expected894:\n-        print(\"[STOP] 894 coverage incomplete\"); return 2\n-\n-    OUT.mkdir(parents=True, exist_ok=True)\n-    with (OUT / \"c1-c4-per-output-1000-v2.2.jsonl\").open(\"w\", encoding=\"utf-8\") as fh:\n-        for rec in frozen + per894:                 # frozen 106 verbatim + freshly scored 894\n-            fh.write(json.dumps(rec, ensure_ascii=False) + \"\\n\")\n-    (OUT / \"coverage-1000.json\").write_text(json.dumps(\n-        {\"total\": len(frozen) + len(per894), \"frozen106\": len(frozen), \"ext894\": len(per894),\n-         \"coverage\": cov}, indent=2), encoding=\"utf-8\")\n-    print(f\"[ok] wrote per-output-1000 = {len(frozen)+len(per894)} rows (1272 frozen + {len(per894)} ext)\")\n-    print(\"event_type counts (8B):\",\n-          dict(Counter(r[\"event_type\"] for r in (frozen + per894) if r[\"model\"] == \"8B\")))\n-    return 0\n-\n-\n-if __name__ == \"__main__\":\n-    raise SystemExit(main())\n"
+    },
+    {
+      "path": "tests/test_evidence_and_renderings.py",
+      "sha256": "995ec77d379d32d41841560bccf73c25c11f0e8909ddd0a5781e3306db97369a",
+      "bytes": 3458,
+      "modified": false
+    },
+    {
+      "path": "tests/test_metrics_and_reporting.py",
+      "sha256": "10a734bef776d2bbce73fe372471daa2793616ae3b7abdc4b27a5cb4c597c76f",
+      "bytes": 6132,
+      "modified": true,
+      "sha256_before_edit": "12b2ca8a9073881fcaba546d80d1fdf0e0b3fa6e4cab4c1bc65cce759e5f6378",
+      "diff": "--- tests/test_metrics_and_reporting.py (before)\n+++ tests/test_metrics_and_reporting.py\n@@ -16,9 +16,9 @@\n from eventtext.structured_v2 import semantic_evaluator as SE\n \n ROOT = Path(__file__).resolve().parents[1]\n-GLOSSARY = ROOT / \"docs/V2-METRIC-GLOSSARY.md\"\n-POLICY = ROOT / \"docs/V2-RESULT-INTERPRETATION-POLICY.md\"\n-NOTES = ROOT / \"results/structure-benchmark-v2/re-evaluation-v2.1/INTERPRETATION-NOTES.md\"\n+GLOSSARY = ROOT / \"README.md\"\n+POLICY = ROOT / \"README.md\"\n+NOTES = ROOT / \"README.md\"\n \n GOLD_PC = {\"event_type\": \"position_change\", \"participants\": {\"actor\": \"HUL\", \"counterpart\": \"PER\"},\n            \"context\": {\"lap\": 1}, \"actor\": {\"transitions\": {\"position\": {\"before\": 16, \"after\": 15}}},\n@@ -89,7 +89,7 @@\n def test_8_non_significance_not_equivalence():\n     joined = \" \".join(RL.STATS_CAVEATS).lower()\n     assert \"not evidence of equivalence\" in joined or \"not equivalence\" in joined\n-    assert \"106\" in \" \".join(RL.STATS_CAVEATS)       # paired inferential unit stated\n+    assert \"paired inferential unit\" in joined       # the unit is stated\n \n \n # 9. raw historical metric fields are preserved (with additive canonical alias)\n@@ -104,7 +104,7 @@\n # 10. identical interpretation rules apply to every model (no per-model branching)\n def test_10_uniform_rules_across_models():\n     assert \"uniform\" in RL.UNIFORM_EVALUATION_NOTE.lower()\n-    src = (ROOT / \"src/eventtext/structured_v2/semantic_evaluator.py\").read_text(encoding=\"utf-8\")\n+    src = (ROOT / \"engine/eventtext/structured_v2/semantic_evaluator.py\").read_text(encoding=\"utf-8\")\n     for tok in (\"1.7b\", \"qwen\", \"if model\", \"model ==\", \"model_name\"):\n         assert tok not in src.lower()\n     # same evaluator produces the same metric keys regardless of which model produced the output\n"
+    },
+    {
+      "path": "tests/test_scoring.py",
+      "sha256": "1a99d9f486cbda1d9f4f254f745c2193ae4b294018bf3b5dc5aab8ce5afee703",
+      "bytes": 9075,
+      "modified": true,
+      "sha256_before_edit": "042d860ebee007a6c9335ceb38eef975d82a787f8a543e7abf5699d2b8864fbe",
+      "diff": "--- tests/test_scoring.py (before)\n+++ tests/test_scoring.py\n@@ -103,8 +103,9 @@\n     from eventtext.structured_v2.prompt import InterpretationPromptV2\n     assert InterpretationPromptV2.from_file().sha256 == \\\n         \"f233cb0ddb8cd63bd9aa262e9aa90f610ca431e1b05c8bce78eb6f154c13e622\"\n-    gold_manifest = json.loads((ROOT / \"gold/structure-benchmark-v2/MANIFEST.json\").read_text(encoding=\"utf-8\"))\n-    assert gold_manifest[\"splits\"][\"heldout\"][\"sha256\"].startswith(\"e87716dbad47c7bb\")\n+    import hashlib\n+    gold = (ROOT / \"data/typed-gold.jsonl\").read_bytes()\n+    assert hashlib.sha256(gold).hexdigest().startswith(\"6d622d3cf8e4b2b4\")\n     # evaluator.py (canonical baseline) is untouched: its version string is unchanged\n     from eventtext.structured_v2.evaluator import EVALUATOR_VERSION\n     assert EVALUATOR_VERSION == \"structured-evaluator-v2\"\n"
+    },
+    {
+      "path": "data/events.jsonl",
+      "sha256": "bacf69d0d32e506d167f43fd5867d90ef2e8c78a8706cb0f40d791fcb2b32962",
+      "bytes": 1552973,
+      "modified": false,
+      "joined_from": [
+        {
+          "sha256_before_join": "73c504c5c53b35164a3a694d462d52a1e3fbe8cd349c19aad74b10c488334c04",
+          "lines": 105
+        },
+        {
+          "sha256_before_join": "3b014adeb787122222e21fccbee5e84a5256da00b58060b39c51dbbd1b941353",
+          "lines": 893
+        }
+      ]
+    },
+    {
+      "path": "data/model-outputs-1.7B.jsonl",
+      "sha256": "83540aa8d01c6c7b7467d6a54132851bdc02ecd2e49e0c3f2dc576f6ee814ce3",
+      "bytes": 3431398,
+      "modified": false,
+      "joined_from": [
+        {
+          "sha256_before_join": "9d0d77cf27a08bd9387e55eb2c400c056e07d86b59c3a7406d49681d6e745cb1",
+          "lines": 424
+        },
+        {
+          "sha256_before_join": "d5083390a7b3dbc6fd70bd71cd3363150f776a20a2e5e23cfe2ea66d68d97cdd",
+          "lines": 3576
+        }
+      ]
+    },
+    {
+      "path": "data/model-outputs-4B.jsonl",
+      "sha256": "fa0fab12be6102882cd6bca32a9a64bcc0d10c00b5de9a05819b089e6f6c18df",
+      "bytes": 3014388,
+      "modified": false,
+      "joined_from": [
+        {
+          "sha256_before_join": "e71935b483a9c9e9f0ee8e083a1881fb270d6fc336fc9c6b8a12d926c9b85f80",
+          "lines": 424
+        },
+        {
+          "sha256_before_join": "9ca07577b33f78f32aca3662f803c6f9ad5e6667d3b75bab2df3d5b348821348",
+          "lines": 3576
+        }
+      ]
+    },
+    {
+      "path": "data/model-outputs-8B.jsonl",
+      "sha256": "7ba2163e4eb442a2e1cbe0e3fa261770f2134ba8bf75acf82f3bef699711b5f6",
+      "bytes": 2895610,
+      "modified": false,
+      "joined_from": [
+        {
+          "sha256_before_join": "da25a362d7f9aa7e45519162cef553c748bf9c17900714480287106fcc4dc3ac",
+          "lines": 424
+        },
+        {
+          "sha256_before_join": "75386ccf1c145dfd91d1332826df695b996d644824a8d0b1327ca08e680380c1",
+          "lines": 3576
+        }
+      ]
+    },
+    {
+      "path": "data/model-provenance.json",
+      "sha256": "b3f63735c135feb60f0f3d734f9713563071eb82384710afe1b9ef25d2d19c4b",
+      "bytes": 1642,
+      "modified": false
+    },
+    {
+      "path": "README.md :: Metric glossary",
+      "sha256": "0d661706f1f972e53b29574a98eb73ed485182345d63971fc9d04152afe7df9e",
+      "bytes": 5118,
+      "modified": false
+    },
+    {
+      "path": "README.md :: Result-interpretation policy",
+      "sha256": "13f47904c3b7dd8a3feaec3c6c66367ae038174e77615b8f872c5ff21e2d44ff",
+      "bytes": 6808,
+      "modified": false
+    },
+    {
+      "path": "README.md :: Re-evaluation notes",
+      "sha256": "6226ea8366e8a35222e36aabbcfec2fe9742b87f359638168791442c91f77942",
+      "bytes": 4612,
+      "modified": false
+    },
+    {
+      "path": "README.md :: Data statement",
+      "sha256": "b9cb3d08765c6d43c079eac06c840c72a12612c7b11b6eb4e5233bde4370207c",
+      "bytes": 1820,
+      "modified": false
+    }
+  ]
+}

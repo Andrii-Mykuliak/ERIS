@@ -1,0 +1,4 @@
+# Store and check out every file byte-for-byte. The study's frozen prompt and schema are gated on
+# their sha256, and study-assets-manifest.json records the hash of every copied asset, so newline
+# normalisation must never touch the working copy.
+* -text

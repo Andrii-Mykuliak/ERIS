@@ -1,0 +1,81 @@
+{
+  "config": {
+    "run": "reference",
+    "mode": "reuse",
+    "run_dir": "outputs/reference",
+    "corpus_events": 1000,
+    "arms": {
+      "1.7B": {
+        "endpoint": "http://localhost:11434",
+        "model": "qwen3:1.7b-q4_K_M"
+      },
+      "4B": {
+        "endpoint": "http://localhost:11434",
+        "model": "qwen3:4b-q4_K_M"
+      },
+      "8B": {
+        "endpoint": "http://localhost:11434",
+        "model": "qwen3:8b-q4_K_M"
+      }
+    },
+    "tests": true,
+    "planned_llm_calls": 0
+  },
+  "plans": [],
+  "plan_results": [],
+  "run_results": [],
+  "coverage": [
+    {
+      "file": "data/model-outputs-1.7B.jsonl",
+      "exists": true,
+      "rows": 4000,
+      "expected": 4000,
+      "events": 1000,
+      "per_condition": {
+        "C1": 1000,
+        "C2": 1000,
+        "C3": 1000,
+        "C4": 1000
+      },
+      "duplicates": 0,
+      "status_not_ok": 0,
+      "empty_response": 0,
+      "complete": true
+    },
+    {
+      "file": "data/model-outputs-4B.jsonl",
+      "exists": true,
+      "rows": 4000,
+      "expected": 4000,
+      "events": 1000,
+      "per_condition": {
+        "C1": 1000,
+        "C2": 1000,
+        "C3": 1000,
+        "C4": 1000
+      },
+      "duplicates": 0,
+      "status_not_ok": 0,
+      "empty_response": 0,
+      "complete": true
+    },
+    {
+      "file": "data/model-outputs-8B.jsonl",
+      "exists": true,
+      "rows": 4000,
+      "expected": 4000,
+      "events": 1000,
+      "per_condition": {
+        "C1": 1000,
+        "C2": 1000,
+        "C3": 1000,
+        "C4": 1000
+      },
+      "duplicates": 0,
+      "status_not_ok": 0,
+      "empty_response": 0,
+      "complete": true
+    }
+  ],
+  "all_complete": true
+}

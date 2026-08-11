@@ -1,0 +1,487 @@
+{
+  "design": {
+    "models": [
+      "1.7B",
+      "4B",
+      "8B"
+    ],
+    "conditions": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "n_per_cell": 1000,
+    "evaluator": "structured-semantic-evaluator-v2.2"
+  },
+  "cells": {
+    "1.7B|C1": {
+      "policy_valid": {
+        "n": 1000,
+        "num": 94,
+        "prop": 0.094,
+        "disp": "94/1000 (0.094)"
+      },
+      "roles": {
+        "n": 1000,
+        "num": 94,
+        "prop": 0.094,
+        "disp": "94/1000 (0.094)"
+      },
+      "semantic_f1": {
+        "n": 1000,
+        "sum": 470.56673,
+        "mean": 0.470567,
+        "disp": "0.471"
+      },
+      "semantic_complete": {
+        "n": 1000,
+        "num": 9,
+        "prop": 0.009,
+        "disp": "9/1000 (0.009)"
+      },
+      "canonical_exact": {
+        "n": 1000,
+        "num": 0,
+        "prop": 0.0,
+        "disp": "0/1000 (0.000)"
+      },
+      "strict_frozen": {
+        "n": 1000,
+        "num": 0,
+        "prop": 0.0,
+        "disp": "0/1000 (0.000)"
+      },
+      "normalizations_applied": 393
+    },
+    "1.7B|C2": {
+      "policy_valid": {
+        "n": 1000,
+        "num": 33,
+        "prop": 0.033,
+        "disp": "33/1000 (0.033)"
+      },
+      "roles": {
+        "n": 1000,
+        "num": 452,
+        "prop": 0.452,
+        "disp": "452/1000 (0.452)"
+      },
+      "semantic_f1": {
+        "n": 1000,
+        "sum": 707.019022,
+        "mean": 0.707019,
+        "disp": "0.707"
+      },
+      "semantic_complete": {
+        "n": 1000,
+        "num": 9,
+        "prop": 0.009,
+        "disp": "9/1000 (0.009)"
+      },
+      "canonical_exact": {
+        "n": 1000,
+        "num": 0,
+        "prop": 0.0,
+        "disp": "0/1000 (0.000)"
+      },
+      "strict_frozen": {
+        "n": 1000,
+        "num": 0,
+        "prop": 0.0,
+        "disp": "0/1000 (0.000)"
+      },
+      "normalizations_applied": 203
+    },
+    "1.7B|C3": {
+      "policy_valid": {
+        "n": 1000,
+        "num": 408,
+        "prop": 0.408,
+        "disp": "408/1000 (0.408)"
+      },
+      "roles": {
+        "n": 1000,
+        "num": 518,
+        "prop": 0.518,
+        "disp": "518/1000 (0.518)"
+      },
+      "semantic_f1": {
+        "n": 1000,
+        "sum": 791.619278,
+        "mean": 0.791619,
+        "disp": "0.792"
+      },
+      "semantic_complete": {
+        "n": 1000,
+        "num": 408,
+        "prop": 0.408,
+        "disp": "408/1000 (0.408)"
+      },
+      "canonical_exact": {
+        "n": 1000,
+        "num": 18,
+        "prop": 0.018,
+        "disp": "18/1000 (0.018)"
+      },
+      "strict_frozen": {
+        "n": 1000,
+        "num": 18,
+        "prop": 0.018,
+        "disp": "18/1000 (0.018)"
+      },
+      "normalizations_applied": 680
+    },
+    "1.7B|C4": {
+      "policy_valid": {
+        "n": 1000,
+        "num": 36,
+        "prop": 0.036,
+        "disp": "36/1000 (0.036)"
+      },
+      "roles": {
+        "n": 1000,
+        "num": 526,
+        "prop": 0.526,
+        "disp": "526/1000 (0.526)"
+      },
+      "semantic_f1": {
+        "n": 1000,
+        "sum": 575.728677,
+        "mean": 0.575729,
+        "disp": "0.576"
+      },
+      "semantic_complete": {
+        "n": 1000,
+        "num": 35,
+        "prop": 0.035,
+        "disp": "35/1000 (0.035)"
+      },
+      "canonical_exact": {
+        "n": 1000,
+        "num": 35,
+        "prop": 0.035,
+        "disp": "35/1000 (0.035)"
+      },
+      "strict_frozen": {
+        "n": 1000,
+        "num": 35,
+        "prop": 0.035,
+        "disp": "35/1000 (0.035)"
+      },
+      "normalizations_applied": 780
+    },
+    "4B|C1": {
+      "policy_valid": {
+        "n": 1000,
+        "num": 539,
+        "prop": 0.539,
+        "disp": "539/1000 (0.539)"
+      },
+      "roles": {
+        "n": 1000,
+        "num": 328,
+        "prop": 0.328,
+        "disp": "328/1000 (0.328)"
+      },
+      "semantic_f1": {
+        "n": 1000,
+        "sum": 754.923426,
+        "mean": 0.754923,
+        "disp": "0.755"
+      },
+      "semantic_complete": {
+        "n": 1000,
+        "num": 292,
+        "prop": 0.292,
+        "disp": "292/1000 (0.292)"
+      },
+      "canonical_exact": {
+        "n": 1000,
+        "num": 59,
+        "prop": 0.059,
+        "disp": "59/1000 (0.059)"
+      },
+      "strict_frozen": {
+        "n": 1000,
+        "num": 61,
+        "prop": 0.061,
+        "disp": "61/1000 (0.061)"
+      },
+      "normalizations_applied": 622
+    },
+    "4B|C2": {
+      "policy_valid": {
+        "n": 1000,
+        "num": 585,
+        "prop": 0.585,
+        "disp": "585/1000 (0.585)"
+      },
+      "roles": {
+        "n": 1000,
+        "num": 587,
+        "prop": 0.587,
+        "disp": "587/1000 (0.587)"
+      },
+      "semantic_f1": {
+        "n": 1000,
+        "sum": 950.995671,
+        "mean": 0.950996,
+        "disp": "0.951"
+      },
+      "semantic_complete": {
+        "n": 1000,
+        "num": 587,
+        "prop": 0.587,
+        "disp": "587/1000 (0.587)"
+      },
+      "canonical_exact": {
+        "n": 1000,
+        "num": 292,
+        "prop": 0.292,
+        "disp": "292/1000 (0.292)"
+      },
+      "strict_frozen": {
+        "n": 1000,
+        "num": 290,
+        "prop": 0.29,
+        "disp": "290/1000 (0.290)"
+      },
+      "normalizations_applied": 344
+    },
+    "4B|C3": {
+      "policy_valid": {
+        "n": 1000,
+        "num": 567,
+        "prop": 0.567,
+        "disp": "567/1000 (0.567)"
+      },
+      "roles": {
+        "n": 1000,
+        "num": 592,
+        "prop": 0.592,
+        "disp": "592/1000 (0.592)"
+      },
+      "semantic_f1": {
+        "n": 1000,
+        "sum": 960.979906,
+        "mean": 0.96098,
+        "disp": "0.961"
+      },
+      "semantic_complete": {
+        "n": 1000,
+        "num": 592,
+        "prop": 0.592,
+        "disp": "592/1000 (0.592)"
+      },
+      "canonical_exact": {
+        "n": 1000,
+        "num": 592,
+        "prop": 0.592,
+        "disp": "592/1000 (0.592)"
+      },
+      "strict_frozen": {
+        "n": 1000,
+        "num": 567,
+        "prop": 0.567,
+        "disp": "567/1000 (0.567)"
+      },
+      "normalizations_applied": 35
+    },
+    "4B|C4": {
+      "policy_valid": {
+        "n": 1000,
+        "num": 564,
+        "prop": 0.564,
+        "disp": "564/1000 (0.564)"
+      },
+      "roles": {
+        "n": 1000,
+        "num": 592,
+        "prop": 0.592,
+        "disp": "592/1000 (0.592)"
+      },
+      "semantic_f1": {
+        "n": 1000,
+        "sum": 886.65129,
+        "mean": 0.886651,
+        "disp": "0.887"
+      },
+      "semantic_complete": {
+        "n": 1000,
+        "num": 401,
+        "prop": 0.401,
+        "disp": "401/1000 (0.401)"
+      },
+      "canonical_exact": {
+        "n": 1000,
+        "num": 401,
+        "prop": 0.401,
+        "disp": "401/1000 (0.401)"
+      },
+      "strict_frozen": {
+        "n": 1000,
+        "num": 427,
+        "prop": 0.427,
+        "disp": "427/1000 (0.427)"
+      },
+      "normalizations_applied": 198
+    },
+    "8B|C1": {
+      "policy_valid": {
+        "n": 1000,
+        "num": 592,
+        "prop": 0.592,
+        "disp": "592/1000 (0.592)"
+      },
+      "roles": {
+        "n": 1000,
+        "num": 287,
+        "prop": 0.287,
+        "disp": "287/1000 (0.287)"
+      },
+      "semantic_f1": {
+        "n": 1000,
+        "sum": 756.867074,
+        "mean": 0.756867,
+        "disp": "0.757"
+      },
+      "semantic_complete": {
+        "n": 1000,
+        "num": 287,
+        "prop": 0.287,
+        "disp": "287/1000 (0.287)"
+      },
+      "canonical_exact": {
+        "n": 1000,
+        "num": 279,
+        "prop": 0.279,
+        "disp": "279/1000 (0.279)"
+      },
+      "strict_frozen": {
+        "n": 1000,
+        "num": 581,
+        "prop": 0.581,
+        "disp": "581/1000 (0.581)"
+      },
+      "normalizations_applied": 251
+    },
+    "8B|C2": {
+      "policy_valid": {
+        "n": 1000,
+        "num": 603,
+        "prop": 0.603,
+        "disp": "603/1000 (0.603)"
+      },
+      "roles": {
+        "n": 1000,
+        "num": 603,
+        "prop": 0.603,
+        "disp": "603/1000 (0.603)"
+      },
+      "semantic_f1": {
+        "n": 1000,
+        "sum": 928.666077,
+        "mean": 0.928666,
+        "disp": "0.929"
+      },
+      "semantic_complete": {
+        "n": 1000,
+        "num": 603,
+        "prop": 0.603,
+        "disp": "603/1000 (0.603)"
+      },
+      "canonical_exact": {
+        "n": 1000,
+        "num": 603,
+        "prop": 0.603,
+        "disp": "603/1000 (0.603)"
+      },
+      "strict_frozen": {
+        "n": 1000,
+        "num": 603,
+        "prop": 0.603,
+        "disp": "603/1000 (0.603)"
+      },
+      "normalizations_applied": 2
+    },
+    "8B|C3": {
+      "policy_valid": {
+        "n": 1000,
+        "num": 604,
+        "prop": 0.604,
+        "disp": "604/1000 (0.604)"
+      },
+      "roles": {
+        "n": 1000,
+        "num": 604,
+        "prop": 0.604,
+        "disp": "604/1000 (0.604)"
+      },
+      "semantic_f1": {
+        "n": 1000,
+        "sum": 918.788036,
+        "mean": 0.918788,
+        "disp": "0.919"
+      },
+      "semantic_complete": {
+        "n": 1000,
+        "num": 604,
+        "prop": 0.604,
+        "disp": "604/1000 (0.604)"
+      },
+      "canonical_exact": {
+        "n": 1000,
+        "num": 604,
+        "prop": 0.604,
+        "disp": "604/1000 (0.604)"
+      },
+      "strict_frozen": {
+        "n": 1000,
+        "num": 604,
+        "prop": 0.604,
+        "disp": "604/1000 (0.604)"
+      },
+      "normalizations_applied": 14
+    },
+    "8B|C4": {
+      "policy_valid": {
+        "n": 1000,
+        "num": 594,
+        "prop": 0.594,
+        "disp": "594/1000 (0.594)"
+      },
+      "roles": {
+        "n": 1000,
+        "num": 594,
+        "prop": 0.594,
+        "disp": "594/1000 (0.594)"
+      },
+      "semantic_f1": {
+        "n": 1000,
+        "sum": 893.829183,
+        "mean": 0.893829,
+        "disp": "0.894"
+      },
+      "semantic_complete": {
+        "n": 1000,
+        "num": 492,
+        "prop": 0.492,
+        "disp": "492/1000 (0.492)"
+      },
+      "canonical_exact": {
+        "n": 1000,
+        "num": 491,
+        "prop": 0.491,
+        "disp": "491/1000 (0.491)"
+      },
+      "strict_frozen": {
+        "n": 1000,
+        "num": 593,
+        "prop": 0.593,
+        "disp": "593/1000 (0.593)"
+      },
+      "normalizations_applied": 4
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# Everything the two reproduction notebooks need. Versions are the ones the kit was
+# verified with; >= is fine unless a run diverges.
+PyYAML>=6.0
+numpy>=1.24
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+jsonschema>=4.20
+pillow>=10.0
+pytest>=8.0
+ipykernel>=6.29
+nbformat>=5.10
+jupyterlab>=4.0

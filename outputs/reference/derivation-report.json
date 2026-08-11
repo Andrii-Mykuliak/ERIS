@@ -1,0 +1,18 @@
+{
+  "renderings": {
+    "events": 1000,
+    "renderings": 4000,
+    "mismatched": 0,
+    "examples": [],
+    "ok": true
+  },
+  "typed_target": {
+    "events": 1000,
+    "schema_invalid": 0,
+    "fact_roundtrip_failures": 0,
+    "differs_from_shipped_gold": 0,
+    "examples": [],
+    "ok": true
+  },
+  "ok": true
+}

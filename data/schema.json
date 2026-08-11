@@ -1,0 +1,591 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "event-interpretation-v2",
+  "description": "Explicit typed event interpretation. participants.actor/counterpart are resolved roles; context.lap is global event context; observations hold values at event time; transitions hold explicit before/after changes; race.state is a race-control state. Structural objects are schema components, not evidence entities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_type",
+    "participants"
+  ],
+  "properties": {
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "position_change",
+        "pit_service",
+        "incident",
+        "performance",
+        "race_control"
+      ]
+    },
+    "participants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor",
+        "counterpart"
+      ],
+      "properties": {
+        "actor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "counterpart": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lap"
+      ],
+      "properties": {
+        "lap": {
+          "type": "integer"
+        }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "observations": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "position": {
+              "type": "integer"
+            },
+            "lap_time": {
+              "type": "number"
+            },
+            "result": {
+              "type": "string"
+            }
+          }
+        },
+        "transitions": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "position": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "before",
+                "after"
+              ],
+              "properties": {
+                "before": {
+                  "type": "integer"
+                },
+                "after": {
+                  "type": "integer"
+                }
+              }
+            },
+            "tyre": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "before",
+                "after"
+              ],
+              "properties": {
+                "before": {
+                  "type": "string"
+                },
+                "after": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "counterpart": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "observations": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "position": {
+              "type": "integer"
+            },
+            "lap_time": {
+              "type": "number"
+            },
+            "result": {
+              "type": "string"
+            }
+          }
+        },
+        "transitions": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "position": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "before",
+                "after"
+              ],
+              "properties": {
+                "before": {
+                  "type": "integer"
+                },
+                "after": {
+                  "type": "integer"
+                }
+              }
+            },
+            "tyre": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "before",
+                "after"
+              ],
+              "properties": {
+                "before": {
+                  "type": "string"
+                },
+                "after": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "race": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "event_type"
+        ],
+        "properties": {
+          "event_type": {
+            "const": "position_change"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "context",
+          "actor",
+          "counterpart"
+        ],
+        "not": {
+          "required": [
+            "race"
+          ]
+        },
+        "properties": {
+          "participants": {
+            "properties": {
+              "actor": {
+                "type": "string"
+              },
+              "counterpart": {
+                "type": "string"
+              }
+            }
+          },
+          "actor": {
+            "required": [
+              "transitions"
+            ],
+            "not": {
+              "required": [
+                "observations"
+              ]
+            },
+            "properties": {
+              "transitions": {
+                "required": [
+                  "position"
+                ],
+                "not": {
+                  "required": [
+                    "tyre"
+                  ]
+                }
+              }
+            }
+          },
+          "counterpart": {
+            "required": [
+              "transitions"
+            ],
+            "not": {
+              "required": [
+                "observations"
+              ]
+            },
+            "properties": {
+              "transitions": {
+                "required": [
+                  "position"
+                ],
+                "not": {
+                  "required": [
+                    "tyre"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "event_type"
+        ],
+        "properties": {
+          "event_type": {
+            "const": "pit_service"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "context",
+          "actor"
+        ],
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "race"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "counterpart"
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "participants": {
+            "properties": {
+              "actor": {
+                "type": "string"
+              },
+              "counterpart": {
+                "type": "null"
+              }
+            }
+          },
+          "actor": {
+            "required": [
+              "transitions"
+            ],
+            "properties": {
+              "observations": {
+                "required": [
+                  "position"
+                ],
+                "allOf": [
+                  {
+                    "not": {
+                      "required": [
+                        "lap_time"
+                      ]
+                    }
+                  },
+                  {
+                    "not": {
+                      "required": [
+                        "result"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "transitions": {
+                "required": [
+                  "tyre"
+                ]
+              }
+            }
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "actor": {
+                "required": [
+                  "observations"
+                ],
+                "properties": {
+                  "transitions": {
+                    "not": {
+                      "required": [
+                        "position"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "actor": {
+                "not": {
+                  "required": [
+                    "observations"
+                  ]
+                },
+                "properties": {
+                  "transitions": {
+                    "required": [
+                      "position"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "event_type"
+        ],
+        "properties": {
+          "event_type": {
+            "const": "performance"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "context",
+          "actor"
+        ],
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "race"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "counterpart"
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "participants": {
+            "properties": {
+              "actor": {
+                "type": "string"
+              },
+              "counterpart": {
+                "type": "null"
+              }
+            }
+          },
+          "actor": {
+            "required": [
+              "observations"
+            ],
+            "not": {
+              "required": [
+                "transitions"
+              ]
+            },
+            "properties": {
+              "observations": {
+                "required": [
+                  "position",
+                  "lap_time"
+                ],
+                "not": {
+                  "required": [
+                    "result"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "event_type"
+        ],
+        "properties": {
+          "event_type": {
+            "const": "incident"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "context",
+          "actor"
+        ],
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "race"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "counterpart"
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "participants": {
+            "properties": {
+              "actor": {
+                "type": "string"
+              },
+              "counterpart": {
+                "type": "null"
+              }
+            }
+          },
+          "actor": {
+            "required": [
+              "observations"
+            ],
+            "not": {
+              "required": [
+                "transitions"
+              ]
+            },
+            "properties": {
+              "observations": {
+                "required": [
+                  "result"
+                ],
+                "allOf": [
+                  {
+                    "not": {
+                      "required": [
+                        "position"
+                      ]
+                    }
+                  },
+                  {
+                    "not": {
+                      "required": [
+                        "lap_time"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "event_type"
+        ],
+        "properties": {
+          "event_type": {
+            "const": "race_control"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "context",
+          "race"
+        ],
+        "allOf": [
+          {
+            "not": {
+              "required": [
+                "actor"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "counterpart"
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "participants": {
+            "properties": {
+              "actor": {
+                "type": "null"
+              },
+              "counterpart": {
+                "type": "null"
+              }
+            }
+          },
+          "race": {
+            "required": [
+              "state"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+You are given evidence describing one event in a motor race.
+
+Recover the event as one JSON object that conforms exactly to this schema:
+{schema}
+
+The object has these parts:
+- "event_type": one of position_change, pit_service, incident, performance, race_control.
+- "participants": {"actor": ..., "counterpart": ...}. The actor is the driver the event is
+  about; the counterpart is the second driver directly involved, or null if there is none.
+  For a race-wide event with no driver, both are null. Use the driver identifier exactly as
+  it appears in the evidence.
+- "context": {"lap": N}. The lap on which the event occurs. This is a property of the event,
+  not of any driver — put the lap here and nowhere else.
+- "actor" / "counterpart": each holds that driver's data, with two optional parts:
+    - "observations": a value that holds at the event, keyed by "position", "lap_time", or
+      "result".
+    - "transitions": a value that changes across the event, keyed by "position" or "tyre",
+      each as {"before": ..., "after": ...}.
+  Include a driver block only when there is data for that driver. Never write an empty object.
+- "race": {"state": ...}. Only for a race-wide control state (for example a safety car or a
+  flag). Use it only when the event is about the race itself and no driver.
+
+Rules:
+- Use only facts explicitly supported by the evidence.
+- Do not add causes, intentions, locations, consequences, explanations, or background knowledge.
+- Do not invent participants, laps, or values that the evidence does not state.
+- Do not copy representation syntax, field names, or operators into string values.
+- Put each piece of evidence in the one slot the schema provides for it, and omit every slot
+  the evidence does not support.
+- Return only the JSON object, with no surrounding text.
+
+Evidence:
+{evidence}

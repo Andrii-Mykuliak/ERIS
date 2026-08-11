@@ -1,0 +1,49 @@
+{
+  "captured_utc": "2026-08-11T18:35:07+00:00",
+  "host": "Mykuliak-PC",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": {
+    "version": "3.11.15 (main, Jun 11 2026, 04:59:07) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "python.exe",
+    "in_venv": true
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.1",
+    "pandas": "2.3.3",
+    "PyYAML": "6.0.3",
+    "pytest": "9.1.1",
+    "pillow": "12.3.0",
+    "nbformat": "5.10.4"
+  },
+  "project": "ERIS",
+  "frozen_inputs": {
+    "prompt_file_sha256": "abc535f72decea8c457058a8da58639bc68f8e185ea5b867602171e39c7926f1",
+    "schema_file_sha256": "bb9982478c9f6dbacc0820b8bb7ba4c56563626e511cbd1d54f14f227e7f7069",
+    "events_sha256": "bacf69d0d32e506d167f43fd5867d90ef2e8c78a8706cb0f40d791fcb2b32962",
+    "gold_sha256": "6d622d3cf8e4b2b466fae96fff52f8a2a353a7237a59a011f9dfd47bbbacde6a"
+  },
+  "config": {
+    "run": "reference",
+    "mode": "reuse",
+    "run_dir": "outputs/reference",
+    "corpus_events": 1000,
+    "arms": {
+      "1.7B": {
+        "endpoint": "http://localhost:11434",
+        "model": "qwen3:1.7b-q4_K_M"
+      },
+      "4B": {
+        "endpoint": "http://localhost:11434",
+        "model": "qwen3:4b-q4_K_M"
+      },
+      "8B": {
+        "endpoint": "http://localhost:11434",
+        "model": "qwen3:8b-q4_K_M"
+      }
+    },
+    "tests": true,
+    "planned_llm_calls": 0
+  }
+}

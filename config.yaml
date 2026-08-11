@@ -1,0 +1,64 @@
+# ERIS reproduction config — the only file you need to edit.
+#
+# Two modes:
+#   reuse      analyse the model outputs that ship with the repository. No LLM
+#              needed; produces the full artifact set.
+#   replicate  generate all model outputs with YOUR OWN Ollama endpoints and
+#              models, then run the identical analysis over them.
+#
+# Everything is written under reproduction/outputs/<run.name>/. Nothing outside
+# that directory is ever modified.
+
+run:
+  name: my-run
+  mode: reuse                     # reuse | replicate
+
+  # Smoke test: use only the first N corpus events (null = all 1,000).
+  # A smoke run produces real artifacts but incomplete coverage.
+  max_events: null
+
+llm:
+  # Applied to every arm; any key can be overridden per arm below.
+  # These are the frozen decoding settings of the study — changing them means
+  # you are no longer reproducing it.
+  defaults:
+    endpoint: http://localhost:11434
+    temperature: 0.0
+    seed: 42
+    num_ctx: 4096
+    num_predict: 512
+    num_thread: 2
+    keep_alive: -1
+    timeout: 300
+    output_mode: json_schema
+
+    # auto   resolve the digest from your endpoint and record it (use this)
+    # strict require the exact digest of the published run (published_digest)
+    # <sha>  require this digest
+    expected_model_digest: auto
+
+  # The three model arms. Point `endpoint` at your own Ollama server(s) and set
+  # `model` to your own tag. Arms may share one endpoint or use three.
+  arms:
+    "1.7B":
+      enabled: true
+      endpoint: http://localhost:11434
+      model: qwen3:1.7b-q4_K_M
+      published_digest: 8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7
+    "4B":
+      enabled: true
+      endpoint: http://localhost:11434
+      model: qwen3:4b-q4_K_M
+      published_digest: 2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0
+    "8B":
+      enabled: true
+      endpoint: http://localhost:11434
+      model: qwen3:8b-q4_K_M
+      published_digest: 500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41
+
+tests:
+  enabled: true
+
+  # Failures expected in a healthy checkout. Empty: the suite here covers the
+  # reproduction path only, and every test in it passes.
+  known_state_dependent_failures: []

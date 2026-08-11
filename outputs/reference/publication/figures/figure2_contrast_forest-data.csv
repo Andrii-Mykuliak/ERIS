@@ -1,0 +1,19 @@
+model,contrast,pair_in_statistics,diff_pp,ci95_lo_pp,ci95_hi_pp,first_only,second_only,holm_p
+Qwen3-1.7B,Grouped - Fragmented,C1_vs_C2,0.0,-0.8,0.8,9,9,1.0
+Qwen3-1.7B,Relational - Fragmented,C1_vs_C3,39.9,36.9,43.0,402,3,0.0
+Qwen3-1.7B,Compact - Fragmented,C1_vs_C4,2.6,1.3,3.9,35,9,0.000318
+Qwen3-1.7B,Relational - Grouped,C2_vs_C3,39.9,36.8,43.0,405,6,0.0
+Qwen3-1.7B,Compact - Grouped,C2_vs_C4,2.6,1.4,3.9,35,9,0.000318
+Qwen3-1.7B,Relational - Compact,C3_vs_C4,37.3,34.1,40.5,391,18,0.0
+Qwen3-4B,Grouped - Fragmented,C1_vs_C2,29.5,26.6,32.4,301,6,0.0
+Qwen3-4B,Relational - Fragmented,C1_vs_C3,30.0,27.1,32.9,306,6,0.0
+Qwen3-4B,Compact - Fragmented,C1_vs_C4,10.9,7.8,14.0,186,77,0.0
+Qwen3-4B,Relational - Grouped,C2_vs_C3,0.5,0.1,1.0,5,0,0.0625
+Qwen3-4B,Compact - Grouped,C2_vs_C4,-18.6,-21.2,-16.2,5,191,0.0
+Qwen3-4B,Relational - Compact,C3_vs_C4,19.1,16.7,21.6,191,0,0.0
+Qwen3-8B,Grouped - Fragmented,C1_vs_C2,31.6,28.7,34.5,316,0,0.0
+Qwen3-8B,Relational - Fragmented,C1_vs_C3,31.7,28.8,34.6,317,0,0.0
+Qwen3-8B,Compact - Fragmented,C1_vs_C4,20.5,17.4,23.6,249,44,0.0
+Qwen3-8B,Relational - Grouped,C2_vs_C3,0.1,-0.5,0.7,5,4,1.0
+Qwen3-8B,Compact - Grouped,C2_vs_C4,-11.1,-13.1,-9.2,1,112,0.0
+Qwen3-8B,Relational - Compact,C3_vs_C4,11.2,9.3,13.2,112,0,0.0
