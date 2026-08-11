@@ -1,5 +1,7 @@
 # ERIS — Event Representation Interface Study
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21893393.svg)](https://doi.org/10.5281/zenodo.21893393)
+
 **ERIS is a reproducible benchmark investigating how alternative representations of identical
 structured event facts affect small language model interpretation. It compares flat, grouped,
 relational, and compact exact interfaces using deterministic evaluation and statistical analysis.**
@@ -284,6 +286,22 @@ To keep several configurations side by side, point the notebooks at another file
 ```powershell
 $env:ERIS_CONFIG = "my-8b-only.yaml"
 ```
+
+## Citing this work
+
+Archived on Zenodo. Two DOIs are minted:
+
+| DOI | Resolves to | Use it when |
+|---|---|---|
+| [`10.5281/zenodo.21893393`](https://doi.org/10.5281/zenodo.21893393) | the latest version | citing ERIS as software |
+| [`10.5281/zenodo.21893394`](https://doi.org/10.5281/zenodo.21893394) | release `2026.08.11` | citing the exact snapshot you ran |
+
+```
+Mykuliak, A. (2026). ERIS: Event Representation Interface Study (Version 2026.08.11)
+[Computer software]. Zenodo. https://doi.org/10.5281/zenodo.21893394
+```
+
+---
 
 <!-- study-documentation:begin -->
 
